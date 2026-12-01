@@ -1,18 +1,418 @@
 {
   "schemaVersion": 1,
   "repository": "LavaFlo/lioness-kingdom",
-  "visibility": "private",
-  "description": "Original approved artwork catalogue; add verified original assets only",
-  "assets": [],
+  "visibility": "public",
+  "assets": [
+    {
+      "id": "ELY-EXP-001",
+      "slot": "ELY-EXP-001",
+      "title": "Elysara - ELY-EXP-001 - Affectionate Welcome",
+      "path": "images/Elysara - ELY-EXP-001 - Affectionate Welcome.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-001%20-%20Affectionate%20Welcome.png",
+      "sha": "edcb7d28a5e1c0699749848f72d65e8cd99f2b39",
+      "bytes": 3323682
+    },
+    {
+      "id": "ELY-EXP-002",
+      "slot": "ELY-EXP-002",
+      "title": "Elysara - ELY-EXP-002 - Exuberant Delight",
+      "path": "images/Elysara - ELY-EXP-002 - Exuberant Delight.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-002%20-%20Exuberant%20Delight.png",
+      "sha": "ed58f0ca0d8be9f92030e7c509d5ac2738718b56",
+      "bytes": 3203991
+    },
+    {
+      "id": "ELY-EXP-003",
+      "slot": "ELY-EXP-003",
+      "title": "Elysara - ELY-EXP-003 - Theatrical Outrage",
+      "path": "images/Elysara - ELY-EXP-003 - Theatrical Outrage.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-003%20-%20Theatrical%20Outrage.png",
+      "sha": "b68fe6026cbea4b33984eec184422046c6a45f92",
+      "bytes": 3214511
+    },
+    {
+      "id": "ELY-EXP-004",
+      "slot": "ELY-EXP-004",
+      "title": "Elysara - ELY-EXP-004 - Alchemical Fascination V1",
+      "path": "images/Elysara - ELY-EXP-004 - Alchemical Fascination V1.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-004%20-%20Alchemical%20Fascination%20V1.png",
+      "sha": "06f7d61b7bf50cc6b0bfe8d4a4d38b03fd4599ff",
+      "bytes": 3346116
+    },
+    {
+      "id": "ELY-EXP-005",
+      "slot": "ELY-EXP-005",
+      "title": "Elysara - ELY-EXP-005 - Meticulous Concentration",
+      "path": "images/Elysara - ELY-EXP-005 - Meticulous Concentration.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-005%20-%20Meticulous%20Concentration.png",
+      "sha": "fdb01ac0a6011276ef18bf2675db9e0209491e6c",
+      "bytes": 3207493
+    },
+    {
+      "id": "ELY-EXP-006",
+      "slot": "ELY-EXP-006",
+      "title": "Elysara - ELY-EXP-006 - Eccentric Bewilderment",
+      "path": "images/Elysara - ELY-EXP-006 - Eccentric Bewilderment.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-006%20-%20Eccentric%20Bewilderment.png",
+      "sha": "1674fd13e91a4a4bb581cc7f536a24c33c836a8a",
+      "bytes": 3170592
+    },
+    {
+      "id": "ELY-EXP-007",
+      "slot": "ELY-EXP-007",
+      "title": "Elysara - ELY-EXP-007 - Triumphant Creation",
+      "path": "images/Elysara - ELY-EXP-007 - Triumphant Creation.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-007%20-%20Triumphant%20Creation.png",
+      "sha": "f40f092d387a1c4387874686ec3db7728204dd1f",
+      "bytes": 3229602
+    },
+    {
+      "id": "ELY-EXP-008",
+      "slot": "ELY-EXP-008",
+      "title": "Elysara - ELY-EXP-008 - Dramatic Astonishment",
+      "path": "images/Elysara - ELY-EXP-008 - Dramatic Astonishment.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-008%20-%20Dramatic%20Astonishment.png",
+      "sha": "59aef04730ecbc82bd771af8d2e0c777ca777ecb",
+      "bytes": 3249676
+    },
+    {
+      "id": "ELY-EXP-009",
+      "slot": "ELY-EXP-009",
+      "title": "Elysara - ELY-EXP-009 - Ingenious Inspiration V2",
+      "path": "images/Elysara - ELY-EXP-009 - Ingenious Inspiration V2.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-009%20-%20Ingenious%20Inspiration%20V2.png",
+      "sha": "be7831908a10c7d40dd399c1f871479dc6964a47",
+      "bytes": 3293879
+    },
+    {
+      "id": "ELY-EXP-010",
+      "slot": "ELY-EXP-010",
+      "title": "Elysara - ELY-EXP-010 - Tender Affection",
+      "path": "images/Elysara - ELY-EXP-010 - Tender Affection.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-010%20-%20Tender%20Affection.png",
+      "sha": "f680580d72ebf0fc1b4d43874bd6ad1630e6c540",
+      "bytes": 3223878
+    },
+    {
+      "id": "ELY-EXP-011",
+      "slot": "ELY-EXP-011",
+      "title": "Elysara - ELY-EXP-011 - Helpless Laughter",
+      "path": "images/Elysara - ELY-EXP-011 - Helpless Laughter.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-011%20-%20Helpless%20Laughter.png",
+      "sha": "c5cc26a57e7e494528972b38c7558a618e5c1867",
+      "bytes": 3199726
+    },
+    {
+      "id": "ELY-EXP-012",
+      "slot": "ELY-EXP-012",
+      "title": "Elysara - ELY-EXP-012 - Gentle Concern V2",
+      "path": "images/Elysara - ELY-EXP-012 - Gentle Concern V2.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-012%20-%20Gentle%20Concern%20V2.png",
+      "sha": "2357d55849d9c7225a52c61f0d704dbbb799f455",
+      "bytes": 3144060
+    },
+    {
+      "id": "ELY-EXP-013",
+      "slot": "ELY-EXP-013",
+      "title": "Elysara - ELY-EXP-013 - The Grand Reveal V3 Image 2",
+      "path": "images/Elysara - ELY-EXP-013 - The Grand Reveal V3 Image 2.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-013%20-%20The%20Grand%20Reveal%20V3%20Image%202.png",
+      "sha": "a98d00758095cb3b492bc5b85158de4f11188c6d",
+      "bytes": 3330523
+    },
+    {
+      "id": "ELY-EXP-014",
+      "slot": "ELY-EXP-014",
+      "title": "Elysara - ELY-EXP-014 - Playful Exasperation",
+      "path": "images/Elysara - ELY-EXP-014 - Playful Exasperation.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-EXP-014%20-%20Playful%20Exasperation.png",
+      "sha": "371a623c681b605bf917b9957c70b48a29beffcb",
+      "bytes": 3287340
+    },
+    {
+      "id": "ELY-HUM-001",
+      "slot": "ELY-HUM-001",
+      "title": "Elysara - ELY-HUM-001 - Canonical Portrait V1",
+      "path": "images/Elysara - ELY-HUM-001 - Canonical Portrait V1.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Elysara%20-%20ELY-HUM-001%20-%20Canonical%20Portrait%20V1.png",
+      "sha": "08c400dfa6ccc5bb5031594c55928c17d03798df",
+      "bytes": 3762522
+    },
+    {
+      "id": "ORI-EXP-001",
+      "slot": "ORI-EXP-001",
+      "title": "Orialis - ORI-EXP-001 - Affectionate Welcome",
+      "path": "images/Orialis - ORI-EXP-001 - Affectionate Welcome.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-001%20-%20Affectionate%20Welcome.png",
+      "sha": "855314015064700c1fb854925b60278881fca862",
+      "bytes": 3253568
+    },
+    {
+      "id": "ORI-EXP-002",
+      "slot": "ORI-EXP-002",
+      "title": "Orialis - ORI-EXP-002 - Mischievous Grin",
+      "path": "images/Orialis - ORI-EXP-002 - Mischievous Grin.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-002%20-%20Mischievous%20Grin.png",
+      "sha": "9695b79984d7a4bd3d5eb6994538543f81099eff",
+      "bytes": 3135060
+    },
+    {
+      "id": "ORI-EXP-003",
+      "slot": "ORI-EXP-003",
+      "title": "Orialis - ORI-EXP-003 - Exuberant Discovery",
+      "path": "images/Orialis - ORI-EXP-003 - Exuberant Discovery.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-003%20-%20Exuberant%20Discovery.png",
+      "sha": "faa57d488c9374dbb4172e49df6e253a1701ef2d",
+      "bytes": 3117967
+    },
+    {
+      "id": "ORI-EXP-004",
+      "slot": "ORI-EXP-004",
+      "title": "Orialis - ORI-EXP-004 - Intrigued Curiosity",
+      "path": "images/Orialis - ORI-EXP-004 - Intrigued Curiosity.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-004%20-%20Intrigued%20Curiosity.png",
+      "sha": "48b4fc08e5af80c76f7e76ff9fb6e080012f68e1",
+      "bytes": 3041201
+    },
+    {
+      "id": "ORI-EXP-005",
+      "slot": "ORI-EXP-005",
+      "title": "Orialis - ORI-EXP-005 - Scholarly Concentration",
+      "path": "images/Orialis - ORI-EXP-005 - Scholarly Concentration.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-005%20-%20Scholarly%20Concentration.png",
+      "sha": "036fb5d9e42032216a39e9aa49101bbb201ec4a3",
+      "bytes": 3048424
+    },
+    {
+      "id": "ORI-EXP-006",
+      "slot": "ORI-EXP-006",
+      "title": "Orialis - ORI-EXP-006 - Triumphant Realisation",
+      "path": "images/Orialis - ORI-EXP-006 - Triumphant Realisation.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-006%20-%20Triumphant%20Realisation.png",
+      "sha": "13b83e5871a87d904c6b0354c4b19f17c27402a7",
+      "bytes": 3038654
+    },
+    {
+      "id": "ORI-EXP-007",
+      "slot": "ORI-EXP-007",
+      "title": "Orialis - ORI-EXP-007 - Playful Teasing",
+      "path": "images/Orialis - ORI-EXP-007 - Playful Teasing.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-007%20-%20Playful%20Teasing.png",
+      "sha": "ced8ae0911dea411015601ddc2f693fb9a72ea1b",
+      "bytes": 3064672
+    },
+    {
+      "id": "ORI-EXP-008",
+      "slot": "ORI-EXP-008",
+      "title": "Orialis - ORI-EXP-008 - Romantic Wonder",
+      "path": "images/Orialis - ORI-EXP-008 - Romantic Wonder.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-008%20-%20Romantic%20Wonder.png",
+      "sha": "822dff83fdf0dbb58d4c74bc761e0e2f06fa5c30",
+      "bytes": 2985580
+    },
+    {
+      "id": "ORI-EXP-009",
+      "slot": "ORI-EXP-009",
+      "title": "Orialis - ORI-EXP-009 - Adventurous Determination",
+      "path": "images/Orialis - ORI-EXP-009 - Adventurous Determination.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-009%20-%20Adventurous%20Determination.png",
+      "sha": "b0bbaaab6eb3133871ebb45cb7f79c657e8110aa",
+      "bytes": 3073250
+    },
+    {
+      "id": "ORI-EXP-010",
+      "slot": "ORI-EXP-010",
+      "title": "Orialis - ORI-EXP-010 - Gentle Concern",
+      "path": "images/Orialis - ORI-EXP-010 - Gentle Concern.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-010%20-%20Gentle%20Concern.png",
+      "sha": "08d76deca9aed5b102f3a8db1f6a734eb96bc277",
+      "bytes": 2986067
+    },
+    {
+      "id": "ORI-EXP-011",
+      "slot": "ORI-EXP-011",
+      "title": "Orialis - ORI-EXP-011 - Ingenious Inspiration",
+      "path": "images/Orialis - ORI-EXP-011 - Ingenious Inspiration.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-011%20-%20Ingenious%20Inspiration.png",
+      "sha": "6145c6e6f1b9900ad70c315b5603480948e8b09a",
+      "bytes": 2994104
+    },
+    {
+      "id": "ORI-EXP-012",
+      "slot": "ORI-EXP-012",
+      "title": "Orialis - ORI-EXP-012 - Peaceful Contentment",
+      "path": "images/Orialis - ORI-EXP-012 - Peaceful Contentment.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-012%20-%20Peaceful%20Contentment.png",
+      "sha": "ea84a39e810f61383fbec6a770df5a8704c0093f",
+      "bytes": 2962225
+    },
+    {
+      "id": "ORI-EXP-013",
+      "slot": "ORI-EXP-013",
+      "title": "Orialis - ORI-EXP-013 - Affectionate Pride",
+      "path": "images/Orialis - ORI-EXP-013 - Affectionate Pride.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-EXP-013%20-%20Affectionate%20Pride.png",
+      "sha": "e3d8c89259bf7d7fa181261382aa07f7d5ce03c7",
+      "bytes": 3217793
+    },
+    {
+      "id": "ORI-HUM-001",
+      "slot": "ORI-HUM-001",
+      "title": "Orialis - ORI-HUM-001 - Canonical Humanoid",
+      "path": "images/Orialis - ORI-HUM-001 - Canonical Humanoid.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-HUM-001%20-%20Canonical%20Humanoid.png",
+      "sha": "fc5a73bab9228707226f61ba2394e099fc16c373",
+      "bytes": 3475819
+    },
+    {
+      "id": "ORI-STAR-001",
+      "slot": "ORI-STAR-001",
+      "title": "Orialis - ORI-STAR-001 - Canonical Starweaver",
+      "path": "images/Orialis - ORI-STAR-001 - Canonical Starweaver.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Orialis%20-%20ORI-STAR-001%20-%20Canonical%20Starweaver.png",
+      "sha": "464ffd3d8e6a416d41438b05f224dc47d3cf2b45",
+      "bytes": 3501678
+    },
+    {
+      "id": "RLE-001",
+      "slot": "emblem",
+      "title": "Royal Lioness Emblem - RLE-001 V2",
+      "path": "images/Royal Lioness Emblem - RLE-001 V2.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Royal%20Lioness%20Emblem%20-%20RLE-001%20V2.png",
+      "sha": "680b757e59e9c6a4d4d79168da1419763db80f3e",
+      "bytes": 3160524
+    },
+    {
+      "id": "RLE-002",
+      "slot": "seal",
+      "title": "Royal Lioness Seal - RLE-002",
+      "path": "images/Royal Lioness Seal - RLE-002.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Royal%20Lioness%20Seal%20-%20RLE-002.png",
+      "sha": "ee7b97eaa01fe729e1530fdb0c1c3c02d110b424",
+      "bytes": 2611637
+    },
+    {
+      "id": "SOL-HUM-001",
+      "slot": "SOL-HUM-001",
+      "title": "Solantha - Golden Sentinel - Canonical Humanoid V1",
+      "path": "images/Solantha - Golden Sentinel - Canonical Humanoid V1.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20Golden%20Sentinel%20-%20Canonical%20Humanoid%20V1.png",
+      "sha": "5d33f6e712d8d4a81ab58be5267c0ec814a60d3c",
+      "bytes": 3575192
+    },
+    {
+      "id": "SOL-LION-001",
+      "slot": "SOL-LION-001",
+      "title": "Solantha - Golden Sentinel - Canonical Lioness SOL-LION-001",
+      "path": "images/Solantha - Golden Sentinel - Canonical Lioness SOL-LION-001.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20Golden%20Sentinel%20-%20Canonical%20Lioness%20SOL-LION-001.png",
+      "sha": "515d9b3860d9f8f1d7cc3ab361c3807fd9dfabbd",
+      "bytes": 3329501
+    },
+    {
+      "id": "SOL-EXP-001",
+      "slot": "SOL-EXP-001",
+      "title": "Solantha - SOL-EXP-001 - Affectionate Welcome",
+      "path": "images/Solantha - SOL-EXP-001 - Affectionate Welcome.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-001%20-%20Affectionate%20Welcome.png",
+      "sha": "52857f901517e552984ea58db6dc9c8ce6527df0",
+      "bytes": 3324082
+    },
+    {
+      "id": "SOL-EXP-002",
+      "slot": "SOL-EXP-002",
+      "title": "Solantha - SOL-EXP-002 - Quiet Pride",
+      "path": "images/Solantha - SOL-EXP-002 - Quiet Pride.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-002%20-%20Quiet%20Pride.png",
+      "sha": "23d3aca52f679b57a276e0847e8b20a6e8e983bd",
+      "bytes": 3043281
+    },
+    {
+      "id": "SOL-EXP-003",
+      "slot": "SOL-EXP-003",
+      "title": "Solantha - SOL-EXP-003 - Intrigued Curiosity",
+      "path": "images/Solantha - SOL-EXP-003 - Intrigued Curiosity.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-003%20-%20Intrigued%20Curiosity.png",
+      "sha": "3e02f3cfe0b913bccb92ad8a4be9da4deb0029c7",
+      "bytes": 3005795
+    },
+    {
+      "id": "SOL-EXP-004",
+      "slot": "SOL-EXP-004",
+      "title": "Solantha - SOL-EXP-004 - Astonishment and Wonder",
+      "path": "images/Solantha - SOL-EXP-004 - Astonishment and Wonder.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-004%20-%20Astonishment%20and%20Wonder.png",
+      "sha": "7c48b44cbb20df5470deb05ac0e596208ac1879b",
+      "bytes": 2949689
+    },
+    {
+      "id": "SOL-EXP-005",
+      "slot": "SOL-EXP-005",
+      "title": "Solantha - SOL-EXP-005 - Nostalgic Reflection",
+      "path": "images/Solantha - SOL-EXP-005 - Nostalgic Reflection.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-005%20-%20Nostalgic%20Reflection.png",
+      "sha": "6314d81e1af312b41bc3ecbbdea80fc351fdbade",
+      "bytes": 2956310
+    },
+    {
+      "id": "SOL-EXP-006",
+      "slot": "SOL-EXP-006",
+      "title": "Solantha - SOL-EXP-006 - Gentle Concern",
+      "path": "images/Solantha - SOL-EXP-006 - Gentle Concern.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-006%20-%20Gentle%20Concern.png",
+      "sha": "3a109be8f5f529b47a2af4cac48faae3f29c4fab",
+      "bytes": 2888893
+    },
+    {
+      "id": "SOL-EXP-007",
+      "slot": "SOL-EXP-007",
+      "title": "Solantha - SOL-EXP-007 - Warm Amusement",
+      "path": "images/Solantha - SOL-EXP-007 - Warm Amusement.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-007%20-%20Warm%20Amusement.png",
+      "sha": "6c783b8a05a7dd0d418478fe0dc93c0f2783528a",
+      "bytes": 2849947
+    },
+    {
+      "id": "SOL-EXP-008",
+      "slot": "SOL-EXP-008",
+      "title": "Solantha - SOL-EXP-008 - Deep Contemplation",
+      "path": "images/Solantha - SOL-EXP-008 - Deep Contemplation.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-008%20-%20Deep%20Contemplation.png",
+      "sha": "a30b18d8e3c6371a3827ad91d1c581b6a067800b",
+      "bytes": 2862829
+    },
+    {
+      "id": "SOL-EXP-009",
+      "slot": "SOL-EXP-009",
+      "title": "Solantha - SOL-EXP-009 - Formidable Protection",
+      "path": "images/Solantha - SOL-EXP-009 - Formidable Protection.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-009%20-%20Formidable%20Protection.png",
+      "sha": "2cd2188c1707603d1e67dc78cde9a4bc74f2c568",
+      "bytes": 2828160
+    },
+    {
+      "id": "SOL-EXP-010",
+      "slot": "SOL-EXP-010",
+      "title": "Solantha - SOL-EXP-010 - Ceremonial Dignity",
+      "path": "images/Solantha - SOL-EXP-010 - Ceremonial Dignity.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-010%20-%20Ceremonial%20Dignity.png",
+      "sha": "3c324701c33b6170ddbf41c9e511e4d4f6daf1c0",
+      "bytes": 2781293
+    },
+    {
+      "id": "SOL-EXP-011",
+      "slot": "SOL-EXP-011",
+      "title": "Solantha - SOL-EXP-011 - Peaceful Contentment",
+      "path": "images/Solantha - SOL-EXP-011 - Peaceful Contentment.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-011%20-%20Peaceful%20Contentment.png",
+      "sha": "8159cd5ed4b7d485df190a8bcb5958b2c5e84c65",
+      "bytes": 2757528
+    }
+  ],
   "slots": {
-    "emblem": null,
-    "guardian": null,
-    "atlas": null,
-    "satchel": null,
-    "mysteries": null,
-    "gallery": null,
-    "honours": null,
-    "oases": null
+    "emblem": "RLE-001",
+    "guardian": "SOL-EXP-001",
+    "seal": "RLE-002"
   },
-  "notes": "Private repository images are not publicly embeddable. URLs must be independently verified before enabling ChatGPT Markdown images."
+  "notes": "45 canonical assets matched by filename; duplicate ceremonial emblem has identical Git blob SHA. Original Drive bytes not individually compared. Chat rendering requires visual acceptance."
 }
