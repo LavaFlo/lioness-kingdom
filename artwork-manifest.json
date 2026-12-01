@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "repository": "LavaFlo/lioness-kingdom",
+  "visibility": "private",
+  "description": "Original approved artwork catalogue; add verified original assets only",
+  "assets": [],
+  "slots": {
+    "emblem": null,
+    "guardian": null,
+    "atlas": null,
+    "satchel": null,
+    "mysteries": null,
+    "gallery": null,
+    "honours": null,
+    "oases": null
+  },
+  "notes": "Private repository images are not publicly embeddable. URLs must be independently verified before enabling ChatGPT Markdown images."
+}
