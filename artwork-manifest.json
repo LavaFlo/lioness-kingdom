@@ -407,6 +407,176 @@
       "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-011%20-%20Peaceful%20Contentment.png",
       "sha": "8159cd5ed4b7d485df190a8bcb5958b2c5e84c65",
       "bytes": 2757528
+    },
+    {
+      "id": "MED-THE-AWAKENING",
+      "slot": "MED-THE-AWAKENING",
+      "title": "The Awakening",
+      "path": "images/medallions/medallion_the_awakening.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_the_awakening.png",
+      "sha": "4d1fe16576417b42282c8b0640509025bbd157d0",
+      "bytes": 2795953,
+      "sha256": "6a69271a835ee5e4b242bd47b4086ff48013635e5fb8e01f77d73326a9d9aa0f",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 571674,
+        "partiallyTransparentPixels": 1000595,
+        "opaquePixels": 247
+      }
+    },
+    {
+      "id": "MED-THE-INNER-FLAME",
+      "slot": "MED-THE-INNER-FLAME",
+      "title": "The Inner Flame",
+      "path": "images/medallions/medallion_the_inner_flame.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_the_inner_flame.png",
+      "sha": "690cee8f41f06d6705a6b1828c3715307c01ce4b",
+      "bytes": 2541902,
+      "sha256": "d9f9d2b6aa5d0b4e5a9d003905eb50b053de282134e2786214b8c5b993bb15fb",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 547982,
+        "partiallyTransparentPixels": 1024468,
+        "opaquePixels": 66
+      }
+    },
+    {
+      "id": "MED-DEDICATION",
+      "slot": "MED-DEDICATION",
+      "title": "Dedication",
+      "path": "images/medallions/medallion_dedication.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_dedication.png",
+      "sha": "bae64103013763e9828b14f96294bbf209505b46",
+      "bytes": 2677234,
+      "sha256": "8caf09f9b85f43017a1f5ca9aed178f859d85867b7eec00c0d55676ba6b2855d",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 545807,
+        "partiallyTransparentPixels": 1026612,
+        "opaquePixels": 97
+      }
+    },
+    {
+      "id": "MED-QUIET-POWER",
+      "slot": "MED-QUIET-POWER",
+      "title": "Quiet Power",
+      "path": "images/medallions/medallion_quiet_power.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_quiet_power.png",
+      "sha": "4c655b7f0dab4dd5d3f8345387ead9ae43749350",
+      "bytes": 2749116,
+      "sha256": "d430811f55f82ffb7c0bde46b6bd1159868ea4de100bed5b54fb172aceb93760",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 607979,
+        "partiallyTransparentPixels": 964210,
+        "opaquePixels": 327
+      }
+    },
+    {
+      "id": "MED-COURAGE",
+      "slot": "MED-COURAGE",
+      "title": "Courage",
+      "path": "images/medallions/medallion_courage.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_courage.png",
+      "sha": "a7691b53fc911e79e896e2206a34368309830219",
+      "bytes": 2601220,
+      "sha256": "8d8f8c8b5e624be53c7f9e20c3bf5909a8a722c71099053b44cacbe322f072a8",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 548657,
+        "partiallyTransparentPixels": 1023826,
+        "opaquePixels": 33
+      }
+    },
+    {
+      "id": "MED-THE-FIRST-STEP",
+      "slot": "MED-THE-FIRST-STEP",
+      "title": "The First Step",
+      "path": "images/medallions/medallion_the_first_step.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_the_first_step.png",
+      "sha": "e1d8541fd3172137c8ff44a7398890a18c582e74",
+      "bytes": 2488281,
+      "sha256": "89f5532cc8a32fd81f1be0936417313ca5107f60588d14fab38c329882de6b52",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 592432,
+        "partiallyTransparentPixels": 979965,
+        "opaquePixels": 119
+      }
+    },
+    {
+      "id": "MED-RESTORATION",
+      "slot": "MED-RESTORATION",
+      "title": "Restoration",
+      "path": "images/medallions/medallion_restoration.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_restoration.png",
+      "sha": "8a466bea04ee0a90ac60e32f3f071df2baf31f5c",
+      "bytes": 2489753,
+      "sha256": "30ba6f2a07269371f95566dac18bc4d7023471bf09964f01b0cd01feb4784823",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 612367,
+        "partiallyTransparentPixels": 960060,
+        "opaquePixels": 89
+      }
+    },
+    {
+      "id": "MED-RENEWAL",
+      "slot": "MED-RENEWAL",
+      "title": "Renewal",
+      "path": "images/medallions/medallion_renewal.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_renewal.png",
+      "sha": "1732612635e0951ab5ec39401d51fca7b5f8a27b",
+      "bytes": 2442124,
+      "sha256": "c686cfc6a8f0ede59b26cc2842685c5a25c1d3e3fc1015c5a194b635a0648ab0",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 575234,
+        "partiallyTransparentPixels": 997210,
+        "opaquePixels": 72
+      }
+    },
+    {
+      "id": "MED-COMPOSURE",
+      "slot": "MED-COMPOSURE",
+      "title": "Composure",
+      "path": "images/medallions/medallion_composure.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_composure.png",
+      "sha": "d0bd73b487b947c2a587832ba8c9c7237ab543f0",
+      "bytes": 2626978,
+      "sha256": "f6c30b0c6f2b066971c93c73d06fa87e7b6a7b8bbd77bf5e5880670c4dc37568",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 603448,
+        "partiallyTransparentPixels": 968789,
+        "opaquePixels": 279
+      }
+    },
+    {
+      "id": "MED-TRIUMPH",
+      "slot": "MED-TRIUMPH",
+      "title": "Triumph",
+      "path": "images/medallions/medallion_triumph.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/medallion_triumph.png",
+      "sha": "54a9dc2ce49ce9ba30fd1b191a8aa95f4be5c513",
+      "bytes": 2496551,
+      "sha256": "34f1bcb7c5ca5b2e8dfb200961599e61c09122d49d2e4de577419b958dc3f9ca",
+      "width": 1254,
+      "height": 1254,
+      "alpha": {
+        "transparentPixels": 597594,
+        "partiallyTransparentPixels": 974867,
+        "opaquePixels": 55
+      }
     }
   ],
   "slots": {

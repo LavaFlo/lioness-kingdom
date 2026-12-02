@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lioness Kingdom · Simulated collection</title>
+<style>
+  :root { color-scheme: dark; font: 16px system-ui; background:#101f25; color:#f7edda; }
+  body { max-width: 96rem; margin: 2rem auto; padding: 0 1rem; }
+  h1,h2 { font-family: Georgia,serif; font-weight: normal; margin: 0 0 .65rem; }
+  p { color:#c4d6d3; }
+  .layout { display:grid; grid-template-columns:minmax(0, 2.4fr) minmax(16rem, 1fr); gap:1rem; align-items:start; }
+  .panel { padding:1rem; border:1px solid #466368; border-radius:.8rem; background:#172e35; }
+  .scroll { overflow-x:auto; }
+  .route { position:relative; width:976px; height:242px; }
+  .route svg { position:absolute; inset:0; }
+  .week { position:absolute; transform:translate(-50%,-50%); width:58px; min-height:58px; display:grid; place-items:center; gap:2px; padding:4px; border:1px solid #668488; border-radius:10px; background:#1b373e; color:inherit; font:inherit; }
+  button.week { cursor:pointer; border-color:#c2a66d; }
+  button.week[aria-pressed=true] { outline:2px solid #f3cd8a; outline-offset:3px; }
+  button.week:focus-visible, .scroll:focus-visible { outline:3px solid #ffbcd6; outline-offset:3px; }
+  .week img { width:34px; height:34px; object-fit:contain; }
+  .week span { font-size:.74rem; }
+  .art { width:100%; max-height:55vh; object-fit:contain; }
+  [hidden] { display:none!important; }
+  @media(max-width:760px) { .layout { grid-template-columns:1fr; } }
+</style>
+<header>
+  <h1>Lioness Kingdom · Medallion journey</h1>
+  <p>Simulated collection · Weeks 1–10 use the journal approval order for this preview.</p>
+</header>
+<main class="layout">
+  <section class="panel" aria-labelledby="map-title">
+    <h2 id="map-title">26-week journey</h2>
+    <div class="scroll" tabindex="0" aria-label="Scrollable journey map">
+      <div class="route" id="route">
+        <svg width="976" height="242" viewBox="0 0 976 242" aria-hidden="true">
+          <path id="journey-line" d="M40 64 H880 C968 64 968 178 880 178 H40" fill="none" stroke="#af9764" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="viewer-title">
+    <h2 id="viewer-title">Original artwork</h2>
+    <h3 id="art-title"></h3>
+    <img class="art" id="art" hidden>
+    <p id="status" role="status"></p>
+    <a id="original-link" target="_blank" rel="noopener">Open full-size PNG</a>
+  </section>
+</main>
+<script>
+  const titles = [
+    'The Awakening', 'The Inner Flame', 'Dedication', 'Quiet Power', 'Courage',
+    'The First Step', 'Restoration', 'Renewal', 'Composure', 'Triumph'
+  ];
+  const route = document.getElementById('route');
+  const art = document.getElementById('art');
+  const artTitle = document.getElementById('art-title');
+  const status = document.getElementById('status');
+  const originalLink = document.getElementById('original-link');
+  const artworkRoot = 'https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/medallions/';
+  const originals = titles.map(title => artworkRoot + 'medallion_' + title.toLowerCase().replaceAll(' ', '_') + '.png');
+  const buttons = [];
+  let selection = 0;
+
+  for (let index = 0; index < 26; index++) {
+    const title = titles[index];
+    const marker = document.createElement(title ? 'button' : 'div');
+    const week = index + 1;
+    const column = index < 13 ? index : 25 - index;
+    marker.className = 'week';
+    marker.style.left = (40 + 70 * column) + 'px';
+    marker.style.top = (index < 13 ? 64 : 178) + 'px';
+    marker.dataset.week = week;
+    if (title) {
+      marker.type = 'button';
+      marker.setAttribute('aria-label', 'Week ' + week + ', ' + title);
+      marker.addEventListener('click', () => show(index));
+      const thumbnail = document.createElement('img');
+      thumbnail.alt = '';
+      thumbnail.addEventListener('error', () => { thumbnail.hidden = true; });
+      thumbnail.src = originals[index];
+      marker.append(thumbnail);
+      buttons.push(marker);
+    }
+    const label = document.createElement('span');
+    label.textContent = 'W' + week;
+    marker.append(label);
+    route.append(marker);
+  }
+
+  async function show(index) {
+    const request = ++selection;
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    artTitle.textContent = titles[index];
+    const original = originals[index];
+    art.hidden = true;
+    art.alt = titles[index] + ' original artwork';
+    art.src = original;
+    originalLink.href = original;
+    originalLink.hidden = true;
+    status.textContent = 'Loading original artwork…';
+    try {
+      await art.decode();
+    } catch {
+      if (request === selection) status.textContent = 'Original artwork unavailable.';
+      return;
+    }
+    if (request !== selection) return;
+    art.hidden = false;
+    originalLink.hidden = false;
+    status.textContent = '';
+  }
+
+  show(0);
+</script>
+</html>
