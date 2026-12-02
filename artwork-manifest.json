@@ -587,6 +587,26 @@
       "sha": "41c40202ba2f8fcbadaaf17ef2f73329f83cdcb2",
       "bytes": 3595149,
       "sha256": "ed9ffa23a1d81688af30cd687ac74ba8aa2fbed8b2a755526acbf6bbacbc2677"
+    },
+    {
+      "id": "SCENE-LANTERN-PATH",
+      "slot": "SCENE-LANTERN-PATH",
+      "title": "The Lantern Path",
+      "path": "images/scenes/scene_lantern_path.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/scenes/scene_lantern_path.png",
+      "sha": "70ec5fceaa04be8f371fe3da26d591f4e15c8089",
+      "bytes": 3552150,
+      "sha256": "8f9ea1da1db8837289c05f08737056d94fe509c79f88002394f3ed50786fd87a"
+    },
+    {
+      "id": "SCENE-SANCTUARY-PANORAMA",
+      "slot": "SCENE-SANCTUARY-PANORAMA",
+      "title": "The Sanctuary Panorama",
+      "path": "images/scenes/scene_sanctuary_panorama.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/scenes/scene_sanctuary_panorama.png",
+      "sha": "6daae9e92b7b51c26fb2b5d97626f0cdf66ee557",
+      "bytes": 3485108,
+      "sha256": "e6be9b48074f53c2e3b7d657be7619c810d112455bced7db61e01102e2e7c3ed"
     }
   ],
   "slots": {
