@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Lioness Kingdom · Standalone interface reference</title>
+<style>
+:root{color-scheme:dark;--petrol:#103D50;--turquoise:#137D82;--purple:#59458D;--rose:#E5BDA0;--ivory:#FFF3DA}
+*{box-sizing:border-box}body{margin:0;background:#092b39;color:var(--ivory);font:1rem/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:16px}
+h1,h2,h3{color:var(--rose);font-family:Georgia,serif;margin:.25em 0}p{margin:.5em 0}.panel{background:var(--petrol);border:1px solid var(--rose);border-radius:14px;padding:16px;margin:0 0 14px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.emblem{text-align:center}.art{display:block;width:180px;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain}.emblem .art{margin:auto}
+nav{display:flex;flex-wrap:wrap;align-content:center;gap:6px}nav a,button{display:inline-block;background:var(--purple);color:var(--ivory);border:1px solid var(--rose);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}nav a[aria-current=page]{background:var(--turquoise);text-decoration:underline}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}.choices{display:grid;gap:6px;margin:8px 0}label{display:block}textarea{width:100%;min-height:4em;font:inherit;margin:4px 0 8px}details summary{cursor:pointer}.scroll{overflow-x:auto;padding:4px}.weeks{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(46px,1fr);gap:4px;min-width:650px}.week{padding:3px;text-align:center;border:1px solid var(--turquoise);border-radius:5px}.current{color:var(--petrol);background:var(--rose)}.oasis{display:flex;flex-wrap:wrap;gap:8px;font-size:.875rem}output{display:block;overflow-wrap:anywhere;margin-top:8px}a{color:var(--rose)}[hidden]{display:none!important}
+@media(max-width:680px){.columns{grid-template-columns:minmax(0,1fr)}nav{justify-content:center}}
+</style></head><body><main>
+<header class="panel columns">
+<div class="emblem"><img class="art" src="https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Royal%20Lioness%20Emblem%20-%20RLE-001%20V2.png" alt="Royal Lioness emblem"><h1>The Lioness Kingdom</h1><small>Standalone interface reference · demo state only</small></div>
+<nav aria-label="Kingdom navigation"></nav>
+</header>
+<section id="home" class="panel">
+<header><h2>A welcome at the gates</h2><p id="progress"></p></header>
+<details><summary>54B map preview · pending approval</summary><div class="scroll" tabindex="0" aria-label="Scrollable journey map"><div class="weeks"></div></div><div class="oasis"></div></details>
+<p>Demo scene · Snow drifts around the gates as the sanctuary lanterns come into view.</p>
+<div class="columns"><section aria-labelledby="companion">
+<img class="art" src="https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/main/images/Solantha%20-%20SOL-EXP-001%20-%20Affectionate%20Welcome.png" alt="Solantha">
+<h3 id="companion">Solantha</h3><p>The Golden Sentinel</p><p id="dialogue">Welcome, Travelling Lioness. Shall we see what this evening brings?</p>
+</section><form id="action"><h3>What will you do?</h3>
+<div class="choices"><button type="button" data-choice="Look at the lanterns">Look at the lanterns</button><button type="button" data-choice="Greet Solantha">Greet Solantha</button><button type="button" data-choice="Look around the courtyard">Look around the courtyard</button></div>
+<label for="custom">Custom action</label><textarea id="custom" maxlength="500" required></textarea><button>Continue</button>
+<output id="status" role="status"></output>
+</form></div>
+</section>
+<section id="collection" class="panel" hidden><h2 tabindex="-1" id="collection-title"></h2><div id="collection-body"></div><p><a href="#home">Return to Kingdom Home</a></p></section>
+<details class="panel"><summary>Royal Playtesting Journal</summary><form id="feedback"><label for="note">Demo feedback</label><textarea id="note" maxlength="500" required></textarea><button>Keep in this tab</button><output id="feedback-status" role="status"></output></form></details>
+</main><script>
+'use strict';
+const pages={home:'Kingdom Home',atlas:'Living Atlas',satchel:'Lioness Satchel',mysteries:'Book of Mysteries',gallery:'Gallery of Wonders',honours:'Lioness Honours',oases:'Oases'};
+const notes={atlas:'Journey map preview is available on Kingdom Home.',satchel:'The demo satchel is empty.',mysteries:'The demo has no recorded clues.',honours:'The demo has no recorded honours.'};
+const byId=id=>document.getElementById(id);
+const key='lioness-interface-reference-v1';
+const day=86400000;
+const start=Date.UTC(2026,10,28);
+const oasisDates=[[2026,11,27],[2027,1,13],[2027,3,10]].map(parts=>Date.UTC(...parts));
+const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function londonDay(){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts();
+  const fields=Object.fromEntries(parts.map(({type,value})=>[type,Number(value)]));
+  return Date.UTC(fields.year,fields.month-1,fields.day);
+}
+function oasisLine(date,index,today){
+  const remaining=(date-today)/day;
+  const timing=remaining>0?remaining+' days':remaining===0?'Today':'Date passed';
+  return 'Oasis '+(index+1)+' · '+dateFormat.format(date)+' · '+timing+(index?' · provisional':'');
+}
+function showProgress(today){
+  const week=Math.max(1,Math.min(26,Math.floor((today-start)/(7*day))+1));
+  const next=oasisDates.findIndex(date=>date>=today);
+  byId('progress').textContent='Opening chapter · Week '+week+' of 26'+(next<0?'':' · '+oasisLine(oasisDates[next],next,today));
+  const cells=Array.from({length:26},(_,index)=>{
+    const cell=document.createElement('span');
+    const number=index%13+1+13*(index%2);
+    cell.className='week';
+    cell.textContent='W'+number;
+    if(number===week){cell.classList.add('current');cell.setAttribute('aria-current','step');}
+    return cell;
+  });
+  document.querySelector('.weeks').replaceChildren(...cells);
+  document.querySelector('.oasis').replaceChildren(...oasisDates.map((date,index)=>{
+    const item=document.createElement('span');item.textContent=oasisLine(date,index,today);return item;
+  }));
+}
+const nav=document.querySelector('nav');
+for(const [id,name] of Object.entries(pages)){
+  const link=document.createElement('a');link.href='#'+id;link.textContent=name;nav.append(link);
+}
+function navigate(moveFocus=false){
+  const requested=location.hash.slice(1);
+  const page=Object.hasOwn(pages,requested)?requested:'home';
+  byId('home').hidden=page!=='home';
+  byId('collection').hidden=page==='home';
+  for(const link of nav.children){
+    if(link.hash==='#'+page)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(page==='home')return;
+  const title=byId('collection-title');
+  title.textContent=pages[page];
+  const body=byId('collection-body');
+  body.textContent=notes[page]||'';
+  if(page==='gallery'){
+    const link=document.createElement('a');link.href='https://github.com/LavaFlo/lioness-kingdom/blob/main/artwork-manifest.json';link.textContent='Browse the public artwork manifest';body.append(link);
+  }
+  if(page==='oases')body.textContent=oasisDates.map((date,index)=>oasisLine(date,index,londonDay())).join(' / ');
+  if(moveFocus)title.focus();
+}
+function acceptAction(value){
+  const action=value.trim();
+  if(!action){byId('status').textContent='Enter an action first.';return false;}
+  byId('dialogue').textContent='Solantha smiles. The courtyard is yours to explore.';
+  try{
+    localStorage.setItem(key,JSON.stringify({version:1,lastAction:action}));
+    byId('status').textContent='Demo saved in this browser · '+action;
+  }catch{
+    byId('status').textContent='Action applied in this tab. Browser storage is unavailable.';
+  }
+  return true;
+}
+for(const button of document.querySelectorAll('[data-choice]'))button.addEventListener('click',()=>acceptAction(button.dataset.choice));
+byId('action').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(acceptAction(byId('custom').value))event.currentTarget.reset();
+});
+byId('feedback').addEventListener('submit',event=>{
+  event.preventDefault();
+  const note=byId('note').value.trim();
+  if(!note){byId('feedback-status').textContent='Enter a note first.';return;}
+  byId('feedback-status').textContent='Kept in this tab · '+note;
+  event.currentTarget.reset();
+});
+for(const img of document.images){
+  const unavailable=()=>{const label=document.createElement('p');label.textContent=img.alt+' artwork unavailable';img.replaceWith(label);};
+  img.addEventListener('error',unavailable,{once:true});
+  if(img.complete&&!img.naturalWidth)unavailable();
+}
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved?.version===1&&typeof saved.lastAction==='string'&&saved.lastAction.trim()&&saved.lastAction.length<=500){
+    byId('dialogue').textContent='Solantha smiles. The courtyard is yours to explore.';
+    byId('status').textContent='Resumed demo · '+saved.lastAction;
+  }
+}catch{byId('status').textContent='Opened a fresh demo. Previous browser state could not be read.';}
+showProgress(londonDay());
+navigate();
+addEventListener('hashchange',()=>navigate(true));
+</script></body></html>
