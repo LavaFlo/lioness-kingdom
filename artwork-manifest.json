@@ -577,6 +577,16 @@
         "partiallyTransparentPixels": 974867,
         "opaquePixels": 55
       }
+    },
+    {
+      "id": "SCENE-SANCTUARY-GATES",
+      "slot": "SCENE-SANCTUARY-GATES",
+      "title": "Sanctuary Gates",
+      "path": "images/scene_sanctuary_gates.png",
+      "url": "https://raw.githubusercontent.com/LavaFlo/lioness-kingdom/artwork/approved-medallions/images/scene_sanctuary_gates.png",
+      "sha": "41c40202ba2f8fcbadaaf17ef2f73329f83cdcb2",
+      "bytes": 3595149,
+      "sha256": "ed9ffa23a1d81688af30cd687ac74ba8aa2fbed8b2a755526acbf6bbacbc2677"
     }
   ],
   "slots": {
