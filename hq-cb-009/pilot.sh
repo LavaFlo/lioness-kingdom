@@ -58,7 +58,7 @@ post_deployment() {
     versions: [{version_id: $version, percentage: 100}],
     annotations: {"workers/message": $message}
   }')"
-  response="$(request POST "$DEPLOYMENTS" "$body")"
+  response="$(request POST "$DEPLOYMENTS" "$body")" || return 1
   jq -e --arg version "$version" --arg message "$message" '
     .success == true and
     (.result.id | type == "string" and test("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")) and
@@ -68,11 +68,11 @@ post_deployment() {
     .result.versions[0].version_id == $version and
     .result.versions[0].percentage == 100 and
     .result.annotations["workers/message"] == $message
-  ' <<<"$response" >/dev/null
-  deployment_id="$(jq -er '.result.id' <<<"$response")"
-  created_on="$(jq -er '.result.created_on' <<<"$response")"
+  ' <<<"$response" >/dev/null || return 1
+  deployment_id="$(jq -er '.result.id' <<<"$response")" || return 1
+  created_on="$(jq -er '.result.created_on' <<<"$response")" || return 1
   echo "Cloudflare returned deployment ID ${deployment_id} at ${created_on}."
-  current="$(request GET "$DEPLOYMENTS")"
+  current="$(request GET "$DEPLOYMENTS")" || return 1
   jq -e --arg id "$deployment_id" --arg version "$version" --arg message "$message" '
     .success == true and
     .result.deployments[0].id == $id and
@@ -80,12 +80,12 @@ post_deployment() {
     .result.deployments[0].versions[0].version_id == $version and
     .result.deployments[0].versions[0].percentage == 100 and
     .result.deployments[0].annotations["workers/message"] == $message
-  ' <<<"$current" >/dev/null
+  ' <<<"$current" >/dev/null || return 1
 }
 
 restore_baseline_if_pilot_active() {
   local current
-  current="$(request GET "$DEPLOYMENTS")"
+  current="$(request GET "$DEPLOYMENTS")" || return 1
   if active_is "$current" "$BASELINE_VERSION"; then
     echo "AIT already serves the exact baseline version at 100%."
     return 0
@@ -95,9 +95,9 @@ restore_baseline_if_pilot_active() {
     return 1
   fi
   echo "Restoring exact original AIT version ${BASELINE_VERSION}."
-  post_deployment "$BASELINE_VERSION" "HQ-CB-009 exact AIT baseline restoration"
-  current="$(request GET "$DEPLOYMENTS")"
-  active_is "$current" "$BASELINE_VERSION"
+  post_deployment "$BASELINE_VERSION" "HQ-CB-009 exact AIT baseline restoration" || return 1
+  current="$(request GET "$DEPLOYMENTS")" || return 1
+  active_is "$current" "$BASELINE_VERSION" || return 1
   echo "AIT restoration to the exact baseline version is verified at 100%."
 }
 
