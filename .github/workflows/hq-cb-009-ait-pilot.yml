@@ -31,12 +31,12 @@ jobs:
       - name: Check out this exact pilot commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Deploy synthetic candidate, smoke-check, and restore exact baseline
         shell: bash
         env:
-          CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: d8eaabbe64a5d0ae6d6d7a6164e2b40f
         run: bash hq-cb-009/pilot.sh
