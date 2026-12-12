@@ -3,12 +3,14 @@ set -Eeuo pipefail
 
 : "${CLOUDFLARE_API_TOKEN:?AIT environment secret is required}"
 : "${CF_ACCOUNT_ID:?Cloudflare account ID is required}"
+: "${PILOT_MODE:?Choose RUN_AIT_PILOT or RESTORE_BASELINE}"
 
 readonly API="https://api.cloudflare.com/client/v4"
 readonly WORKER="lioness-weekly-save-test"
 readonly BASELINE_VERSION="e7329769-1dfc-4a15-a2f6-17c0caf42fed"
 readonly BASELINE_DEPLOYMENT="ad0559fe-f300-44b2-9540-fc145b00f204"
 readonly D1_ID="f76466f5-dee6-4ac0-9baf-ef322c14736d"
+readonly PILOT_MESSAGE="HQ-CB-009 harmless synthetic AIT pilot"
 readonly DEPLOYMENTS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/deployments"
 readonly SETTINGS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/settings"
 readonly URL="https://${WORKER}.apps-d8e.workers.dev/__hq_cb_009_health"
@@ -40,59 +42,96 @@ active_is() {
   ' <<<"$response" >/dev/null
 }
 
-make_deployment_body() {
-  local version="$1"
-  jq -nc --arg version "$version" \
-    --arg id "$(python3 -c 'import uuid; print(uuid.uuid4())')" \
-    --arg created_on "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-    '{
-      id: $id,
-      created_on: $created_on,
-      source: "api",
-      strategy: "percentage",
-      versions: [{version_id: $version, percentage: 100}],
-      annotations: {"workers/message": "HQ-CB-009 synthetic AIT pilot"}
-    }'
+active_is_pilot_candidate() {
+  jq -e --arg message "$PILOT_MESSAGE" --arg baseline "$BASELINE_VERSION" '
+    (.result.deployments[0].versions | length) == 1 and
+    .result.deployments[0].versions[0].percentage == 100 and
+    .result.deployments[0].versions[0].version_id != $baseline and
+    .result.deployments[0].annotations["workers/message"] == $message
+  ' <<<"$1" >/dev/null
+}
+
+post_deployment() {
+  local version="$1" message="$2" body response deployment_id created_on current
+  body="$(jq -nc --arg version "$version" --arg message "$message" '{
+    strategy: "percentage",
+    versions: [{version_id: $version, percentage: 100}],
+    annotations: {"workers/message": $message}
+  }')"
+  response="$(request POST "$DEPLOYMENTS" "$body")"
+  jq -e --arg version "$version" --arg message "$message" '
+    .success == true and
+    (.result.id | type == "string" and test("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")) and
+    (.result.created_on | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T")) and
+    .result.strategy == "percentage" and
+    (.result.versions | length) == 1 and
+    .result.versions[0].version_id == $version and
+    .result.versions[0].percentage == 100 and
+    .result.annotations["workers/message"] == $message
+  ' <<<"$response" >/dev/null
+  deployment_id="$(jq -er '.result.id' <<<"$response")"
+  created_on="$(jq -er '.result.created_on' <<<"$response")"
+  echo "Cloudflare returned deployment ID ${deployment_id} at ${created_on}."
+  current="$(request GET "$DEPLOYMENTS")"
+  jq -e --arg id "$deployment_id" --arg version "$version" --arg message "$message" '
+    .success == true and
+    .result.deployments[0].id == $id and
+    (.result.deployments[0].versions | length) == 1 and
+    .result.deployments[0].versions[0].version_id == $version and
+    .result.deployments[0].versions[0].percentage == 100 and
+    .result.deployments[0].annotations["workers/message"] == $message
+  ' <<<"$current" >/dev/null
+}
+
+restore_baseline_if_pilot_active() {
+  local current
+  current="$(request GET "$DEPLOYMENTS")"
+  if active_is "$current" "$BASELINE_VERSION"; then
+    echo "AIT already serves the exact baseline version at 100%."
+    return 0
+  fi
+  if ! active_is_pilot_candidate "$current"; then
+    echo "Current AIT deployment is not the identified HQ-CB-009 pilot; no overwrite attempted."
+    return 1
+  fi
+  echo "Restoring exact original AIT version ${BASELINE_VERSION}."
+  post_deployment "$BASELINE_VERSION" "HQ-CB-009 exact AIT baseline restoration"
+  current="$(request GET "$DEPLOYMENTS")"
+  active_is "$current" "$BASELINE_VERSION"
+  echo "AIT restoration to the exact baseline version is verified at 100%."
 }
 
 restore_on_exit() {
   local exit_code=$?
   trap - EXIT
   if [[ "$deployment_attempted" -eq 1 ]]; then
-    local current=""
-    if ! current="$(request GET "$DEPLOYMENTS")"; then
-      echo "Could not read AIT deployment during rollback; manual restoration is required."
-      exit 1
-    fi
-
-    if active_is "$current" "$BASELINE_VERSION"; then
-      echo "AIT is restored to the exact baseline version at 100%."
-    elif [[ -n "$candidate_version" ]] && active_is "$current" "$candidate_version"; then
-      echo "Restoring the exact original AIT version."
-      local body restored
-      body="$(make_deployment_body "$BASELINE_VERSION")"
-      if ! request POST "$DEPLOYMENTS" "$body" >/dev/null; then
-        echo "Rollback request failed; manual restoration is required."
-        exit 1
-      fi
-      if ! restored="$(request GET "$DEPLOYMENTS")" || ! active_is "$restored" "$BASELINE_VERSION"; then
-        echo "Rollback verification failed; manual restoration is required."
-        exit 1
-      fi
-      echo "AIT rollback to the exact baseline version is verified at 100%."
-    else
-      echo "AIT is serving an unexpected version; no automatic overwrite was attempted."
+    if ! restore_baseline_if_pilot_active; then
+      echo "Automatic restoration did not complete; use the manually triggered RESTORE_BASELINE mode."
       exit 1
     fi
   fi
   exit "$exit_code"
 }
-trap restore_on_exit EXIT
 
 if [[ "${GITHUB_REF:-}" != "refs/heads/ait" ]]; then
   echo "This pilot can run only from the ait branch."
   exit 1
 fi
+
+case "$PILOT_MODE" in
+  RESTORE_BASELINE)
+    restore_baseline_if_pilot_active
+    exit 0
+    ;;
+  RUN_AIT_PILOT)
+    ;;
+  *)
+    echo "Unsupported mode."
+    exit 1
+    ;;
+esac
+
+trap restore_on_exit EXIT
 
 if [[ ! -f hq-cb-009/worker.js ]]; then
   echo "Synthetic candidate module is missing."
@@ -175,11 +214,7 @@ jq -e --arg deployment "$BASELINE_DEPLOYMENT" --arg version "$BASELINE_VERSION" 
 ' <<<"$predeploy" >/dev/null
 
 deployment_attempted=1
-candidate_body="$(make_deployment_body "$candidate_version")"
-candidate_deployment="$(request POST "$DEPLOYMENTS" "$candidate_body")"
-candidate_deployment_id="$(jq -er '.result.id' <<<"$candidate_deployment")"
-during="$(request GET "$DEPLOYMENTS")"
-active_is "$during" "$candidate_version"
+post_deployment "$candidate_version" "$PILOT_MESSAGE"
 
 echo "Candidate version is serving 100% on AIT; running a read-only synthetic health check."
 smoke="$(curl --fail --silent --show-error --max-time 20 --retry 4 --retry-connrefused --retry-delay 2 "$URL")"
