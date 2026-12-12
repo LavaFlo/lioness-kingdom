@@ -1,33 +1,33 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-: "\${CLOUDFLARE_API_TOKEN:?AIT environment secret is required}"
-: "\${CF_ACCOUNT_ID:?Cloudflare account ID is required}"
+: "${CLOUDFLARE_API_TOKEN:?AIT environment secret is required}"
+: "${CF_ACCOUNT_ID:?Cloudflare account ID is required}"
 
 readonly API="https://api.cloudflare.com/client/v4"
 readonly WORKER="lioness-weekly-save-test"
 readonly BASELINE_VERSION="e7329769-1dfc-4a15-a2f6-17c0caf42fed"
 readonly BASELINE_DEPLOYMENT="ad0559fe-f300-44b2-9540-fc145b00f204"
 readonly D1_ID="f76466f5-dee6-4ac0-9baf-ef322c14736d"
-readonly DEPLOYMENTS="/accounts/\${CF_ACCOUNT_ID}/workers/scripts/\${WORKER}/deployments"
-readonly SETTINGS="/accounts/\${CF_ACCOUNT_ID}/workers/scripts/\${WORKER}/settings"
-readonly URL="https://\${WORKER}.apps-d8e.workers.dev/__hq_cb_009_health"
+readonly DEPLOYMENTS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/deployments"
+readonly SETTINGS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/settings"
+readonly URL="https://${WORKER}.apps-d8e.workers.dev/__hq_cb_009_health"
 
 candidate_version=""
 deployment_attempted=0
 
 request() {
-  local method="$1" path="$2" body="\${3-}"
+  local method="$1" path="$2" body="${3-}"
   if [[ "$method" == "POST" ]]; then
-    curl --fail --silent --show-error --max-time 30 \\
-      -X POST \\
-      -H "Authorization: Bearer \${CLOUDFLARE_API_TOKEN}" \\
-      -H "Content-Type: application/json" \\
-      --data "$body" "\${API}\${path}"
+    curl --fail --silent --show-error --max-time 30 \
+      -X POST \
+      -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+      -H "Content-Type: application/json" \
+      --data "$body" "${API}${path}"
   else
-    curl --fail --silent --show-error --max-time 30 \\
-      -H "Authorization: Bearer \${CLOUDFLARE_API_TOKEN}" \\
-      "\${API}\${path}"
+    curl --fail --silent --show-error --max-time 30 \
+      -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+      "${API}${path}"
   fi
 }
 
@@ -89,7 +89,7 @@ restore_on_exit() {
 }
 trap restore_on_exit EXIT
 
-if [[ "\${GITHUB_REF:-}" != "refs/heads/ait" ]]; then
+if [[ "${GITHUB_REF:-}" != "refs/heads/ait" ]]; then
   echo "This pilot can run only from the ait branch."
   exit 1
 fi
@@ -138,13 +138,13 @@ echo "Uploading a self-contained synthetic version with existing bindings retain
 upload="$(
   curl --fail --silent --show-error --max-time 60 \
     -X POST \
-    -H "Authorization: Bearer \${CLOUDFLARE_API_TOKEN}" \
+    -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
     -F "metadata=$metadata;type=application/json" \
     -F "worker.js=@hq-cb-009/worker.js;type=application/javascript+module" \
-    "\${API}/accounts/\${CF_ACCOUNT_ID}/workers/scripts/\${WORKER}/versions"
+    "${API}/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/versions"
 )"
 candidate_version="$(jq -er '.result.id' <<<"$upload")"
-candidate_info="$(request GET "/accounts/\${CF_ACCOUNT_ID}/workers/scripts/\${WORKER}/versions/\${candidate_version}")"
+candidate_info="$(request GET "/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/versions/${candidate_version}")"
 jq -e --arg version "$candidate_version" --arg d1 "$D1_ID" '
   .success == true and
   .result.id == $version and
