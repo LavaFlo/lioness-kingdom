@@ -8,7 +8,7 @@ set -Eeuo pipefail
 readonly API="https://api.cloudflare.com/client/v4"
 readonly WORKER="lioness-weekly-save-test"
 readonly BASELINE_VERSION="e7329769-1dfc-4a15-a2f6-17c0caf42fed"
-readonly BASELINE_DEPLOYMENT="3f3352ec-6a16-4a2e-bd4a-9cd42c8eccd5"
+readonly BASELINE_DEPLOYMENT="50eae05c-caab-4206-b856-8be517f0ad31"
 readonly D1_ID="f76466f5-dee6-4ac0-9baf-ef322c14736d"
 readonly PILOT_MESSAGE="HQ-CB-009 harmless synthetic AIT pilot"
 readonly DEPLOYMENTS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/deployments"
@@ -230,11 +230,9 @@ baseline_is_exact "$predeploy" || { echo "AIT baseline drift detected immediatel
 deployment_attempted=1
 post_deployment "$candidate_version" "$PILOT_MESSAGE"
 
-echo "Candidate version is serving 100% on AIT; running a read-only synthetic health check."
-smoke="$(curl --fail --silent --show-error --max-time 20 --retry 4 --retry-connrefused --retry-delay 2 "$URL")"
-if [[ "$smoke" != "HQ-CB-009 synthetic smoke passed" ]]; then
-  echo "Synthetic health check returned an unexpected response."
-  exit 1
-fi
+echo "Candidate version is serving 100% on AIT; running a bounded read-only synthetic health check."
+echo "Allowing five seconds for the confirmed deployment to propagate before the first smoke request."
+sleep 5
+python3 hq-cb-009/smoke_probe.py "$URL"
 echo "Synthetic health check passed."
 echo "Restoration to the exact original AIT version will now run automatically."
