@@ -8,7 +8,7 @@ set -Eeuo pipefail
 readonly API="https://api.cloudflare.com/client/v4"
 readonly WORKER="lioness-weekly-save-test"
 readonly BASELINE_VERSION="e7329769-1dfc-4a15-a2f6-17c0caf42fed"
-readonly BASELINE_DEPLOYMENT="ad0559fe-f300-44b2-9540-fc145b00f204"
+readonly BASELINE_DEPLOYMENT="3f3352ec-6a16-4a2e-bd4a-9cd42c8eccd5"
 readonly D1_ID="f76466f5-dee6-4ac0-9baf-ef322c14736d"
 readonly PILOT_MESSAGE="HQ-CB-009 harmless synthetic AIT pilot"
 readonly DEPLOYMENTS="/accounts/${CF_ACCOUNT_ID}/workers/scripts/${WORKER}/deployments"
@@ -42,6 +42,17 @@ active_is() {
   ' <<<"$response" >/dev/null
 }
 
+baseline_is_exact() {
+  local response="$1"
+  jq -e --arg deployment "$BASELINE_DEPLOYMENT" --arg version "$BASELINE_VERSION" '
+    .success == true and
+    .result.deployments[0].id == $deployment and
+    (.result.deployments[0].versions | length) == 1 and
+    .result.deployments[0].versions[0].version_id == $version and
+    .result.deployments[0].versions[0].percentage == 100
+  ' <<<"$response" >/dev/null
+}
+
 active_is_pilot_candidate() {
   jq -e --arg message "$PILOT_MESSAGE" --arg baseline "$BASELINE_VERSION" '
     (.result.deployments[0].versions | length) == 1 and
@@ -52,35 +63,49 @@ active_is_pilot_candidate() {
 }
 
 post_deployment() {
-  local version="$1" message="$2" body response deployment_id created_on current
+  local version="$1" message="$2" body response deployment_id="" post_ok=0 current
   body="$(jq -nc --arg version "$version" --arg message "$message" '{
     strategy: "percentage",
     versions: [{version_id: $version, percentage: 100}],
     annotations: {"workers/message": $message}
   }')"
-  response="$(request POST "$DEPLOYMENTS" "$body")" || return 1
-  jq -e --arg version "$version" --arg message "$message" '
-    .success == true and
-    (.result.id | type == "string" and test("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")) and
-    (.result.created_on | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T")) and
-    .result.strategy == "percentage" and
-    (.result.versions | length) == 1 and
-    .result.versions[0].version_id == $version and
-    .result.versions[0].percentage == 100 and
-    .result.annotations["workers/message"] == $message
-  ' <<<"$response" >/dev/null || return 1
-  deployment_id="$(jq -er '.result.id' <<<"$response")" || return 1
-  created_on="$(jq -er '.result.created_on' <<<"$response")" || return 1
-  echo "Cloudflare returned deployment ID ${deployment_id} at ${created_on}."
-  current="$(request GET "$DEPLOYMENTS")" || return 1
-  jq -e --arg id "$deployment_id" --arg version "$version" --arg message "$message" '
-    .success == true and
-    .result.deployments[0].id == $id and
-    (.result.deployments[0].versions | length) == 1 and
-    .result.deployments[0].versions[0].version_id == $version and
-    .result.deployments[0].versions[0].percentage == 100 and
-    .result.deployments[0].annotations["workers/message"] == $message
-  ' <<<"$current" >/dev/null || return 1
+  if response="$(request POST "$DEPLOYMENTS" "$body" 2>/dev/null)"; then post_ok=1; fi
+  if [[ "$post_ok" -eq 1 ]] && jq -e 'type == "object"' <<<"$response" >/dev/null 2>&1; then
+    jq -c '{
+      success_type:(.success|type), result_type:(.result|type),
+      id_type:(.result.id|type), created_on_type:(.result.created_on|type),
+      source_type:(.result.source|type), strategy_type:(.result.strategy|type),
+      versions_type:(.result.versions|type)
+    }' <<<"$response"
+    deployment_id="$(jq -r 'if (.result.id|type)=="string" and (.result.id|test("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")) then .result.id else "" end' <<<"$response")"
+  else
+    echo "POST outcome is failed or ambiguous; checking authoritative AIT deployment state without repeating the POST."
+  fi
+  for attempt in 1 2 3 4 5; do
+    current="$(request GET "$DEPLOYMENTS")" || return 1
+    if [[ -n "$deployment_id" ]] && jq -e --arg id "$deployment_id" --arg version "$version" '
+      .success == true and .result.deployments[0].id == $id and
+      (.result.deployments[0].versions | length) == 1 and
+      .result.deployments[0].versions[0].version_id == $version and
+      .result.deployments[0].versions[0].percentage == 100
+    ' <<<"$current" >/dev/null; then
+      echo "Cloudflare GET confirms deployment ID serving requested version at 100%."
+      return 0
+    fi
+    if [[ -z "$deployment_id" ]] && jq -e --arg version "$version" --arg message "$message" '
+      .success == true and
+      (.result.deployments[0].versions | length) == 1 and
+      .result.deployments[0].versions[0].version_id == $version and
+      .result.deployments[0].versions[0].percentage == 100 and
+      .result.deployments[0].annotations["workers/message"] == $message
+    ' <<<"$current" >/dev/null; then
+      echo "Cloudflare GET confirms requested pilot deployment at 100% after ambiguous POST response."
+      return 0
+    fi
+    if [[ "$attempt" -lt 5 ]]; then sleep "$attempt"; fi
+  done
+  echo "Cloudflare GET did not confirm requested version at 100%; no repeated POST was attempted."
+  return 1
 }
 
 restore_baseline_if_pilot_active() {
@@ -140,13 +165,7 @@ fi
 
 echo "Checking that AIT still serves the exact expected baseline."
 before="$(request GET "$DEPLOYMENTS")"
-jq -e --arg deployment "$BASELINE_DEPLOYMENT" --arg version "$BASELINE_VERSION" '
-  .success == true and
-  .result.deployments[0].id == $deployment and
-  (.result.deployments[0].versions | length) == 1 and
-  .result.deployments[0].versions[0].version_id == $version and
-  .result.deployments[0].versions[0].percentage == 100
-' <<<"$before" >/dev/null
+baseline_is_exact "$before" || { echo "AIT baseline drift detected; stopping before mutation."; exit 1; }
 
 echo "Checking AIT configuration without reading database contents or secret values."
 settings="$(request GET "$SETTINGS")"
@@ -206,12 +225,7 @@ echo "Synthetic module SHA-256: $(sha256sum hq-cb-009/worker.js | cut -d ' ' -f 
 
 echo "Rechecking the exact AIT baseline immediately before deployment."
 predeploy="$(request GET "$DEPLOYMENTS")"
-jq -e --arg deployment "$BASELINE_DEPLOYMENT" --arg version "$BASELINE_VERSION" '
-  .result.deployments[0].id == $deployment and
-  (.result.deployments[0].versions | length) == 1 and
-  .result.deployments[0].versions[0].version_id == $version and
-  .result.deployments[0].versions[0].percentage == 100
-' <<<"$predeploy" >/dev/null
+baseline_is_exact "$predeploy" || { echo "AIT baseline drift detected immediately before mutation; stopping."; exit 1; }
 
 deployment_attempted=1
 post_deployment "$candidate_version" "$PILOT_MESSAGE"
