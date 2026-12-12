@@ -3,12 +3,13 @@ name: HQ-CB-009 Lioness AIT deployment and rollback pilot
 on:
   workflow_dispatch:
     inputs:
-      proceed:
-        description: "Choose RUN_AIT_PILOT to deploy the harmless synthetic module and restore the original AIT version."
+      mode:
+        description: "RUN_AIT_PILOT deploys, smoke-checks and restores; RESTORE_BASELINE is the recovery action if a run is interrupted."
         required: true
         type: choice
         options:
           - RUN_AIT_PILOT
+          - RESTORE_BASELINE
           - CANCEL
 
 permissions:
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   ait-pilot:
-    if: github.ref == 'refs/heads/ait' && inputs.proceed == 'RUN_AIT_PILOT'
+    if: github.ref == 'refs/heads/ait' && (inputs.mode == 'RUN_AIT_PILOT' || inputs.mode == 'RESTORE_BASELINE')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:
@@ -34,9 +35,10 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: Deploy synthetic candidate, smoke-check, and restore exact baseline
+      - name: Deploy or recover the exact AIT baseline
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: d8eaabbe64a5d0ae6d6d7a6164e2b40f
+          PILOT_MODE: ${{ inputs.mode }}
         run: bash hq-cb-009/pilot.sh
